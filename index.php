@@ -1,9 +1,15 @@
 <?php
+include 'koneksi.php';
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $nama = $_POST['nama'];
     $laporan = $_POST['laporan'];
 
-    echo "<div style='color:green;'><b>sukses!</b> Laporan dari <b>$nama</b> telah diterima: <i>$laporan</i></div><hr>";
+    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    if (mysqli_query($conn, $query)) {
+        echo "<div style='color:green;'><b>sukses!</b> Laporan dari <b>$nama</b> telah diterima: <i>$laporan</i></div><hr>";
+    } else {
+        echo "error: " . mysqli_error($conn);
+    }
 }
 ?>
 <!DOCTYPE html>
